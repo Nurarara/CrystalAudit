@@ -1,0 +1,357 @@
+{
+  "scope": "Hash sample of public MP-20 and MPTS-52 exports",
+  "seed": 1739,
+  "input_rows": 5705,
+  "calibration_rows": 2839,
+  "test_rows": 2866,
+  "groups": {
+    "calibration": 2195,
+    "test": 2233
+  },
+  "planted": 143,
+  "planted_fraction": 0.04989532449406839,
+  "unmodified_test_rows_with_positive_score": 3,
+  "budgets": [
+    {
+      "budget_percent": 1,
+      "review_count": 28,
+      "recovered": 28,
+      "recall": 0.1958041958041958,
+      "precision": 1.0,
+      "reviewed_unplanted": 0,
+      "random_expected_recovered": 1.3970690858339148,
+      "random_seeded_recovered": 1,
+      "random_recovered_95pct_prediction_interval": [
+        0,
+        4
+      ],
+      "random_upper_tail_p": 2.3634377773319217e-38,
+      "enrichment_vs_random_expectation": 20.041958041958043,
+      "reviewed_plants_with_positive_clean_score": 0,
+      "by_type": {
+        "atom_displacement": {
+          "planted": 48,
+          "recovered": 24
+        },
+        "formation_energy_unit_error": {
+          "planted": 48,
+          "recovered": 4
+        },
+        "energy_from_another_material": {
+          "planted": 47,
+          "recovered": 0
+        }
+      },
+      "displacement_breakdown": {
+        "overlap": {
+          "planted": 24,
+          "recovered": 24
+        },
+        "shift_0_20_angstrom": {
+          "planted": 24,
+          "recovered": 0
+        }
+      },
+      "by_dataset": {
+        "MP-20": {
+          "test_rows": 1487,
+          "planted": 74,
+          "reviewed": 15,
+          "recovered": 15
+        },
+        "MPTS-52": {
+          "test_rows": 1379,
+          "planted": 69,
+          "reviewed": 13,
+          "recovered": 13
+        }
+      }
+    },
+    {
+      "budget_percent": 5,
+      "review_count": 143,
+      "recovered": 85,
+      "recall": 0.5944055944055944,
+      "precision": 0.5944055944055944,
+      "reviewed_unplanted": 58,
+      "random_expected_recovered": 7.135031402651779,
+      "random_seeded_recovered": 6,
+      "random_recovered_95pct_prediction_interval": [
+        3,
+        12
+      ],
+      "random_upper_tail_p": 1.3415286566837632e-84,
+      "enrichment_vs_random_expectation": 11.913051982982054,
+      "reviewed_plants_with_positive_clean_score": 0,
+      "by_type": {
+        "atom_displacement": {
+          "planted": 48,
+          "recovered": 24
+        },
+        "formation_energy_unit_error": {
+          "planted": 48,
+          "recovered": 47
+        },
+        "energy_from_another_material": {
+          "planted": 47,
+          "recovered": 14
+        }
+      },
+      "displacement_breakdown": {
+        "overlap": {
+          "planted": 24,
+          "recovered": 24
+        },
+        "shift_0_20_angstrom": {
+          "planted": 24,
+          "recovered": 0
+        }
+      },
+      "by_dataset": {
+        "MP-20": {
+          "test_rows": 1487,
+          "planted": 74,
+          "reviewed": 75,
+          "recovered": 45
+        },
+        "MPTS-52": {
+          "test_rows": 1379,
+          "planted": 69,
+          "reviewed": 68,
+          "recovered": 40
+        }
+      }
+    },
+    {
+      "budget_percent": 10,
+      "review_count": 286,
+      "recovered": 86,
+      "recall": 0.6013986013986014,
+      "precision": 0.3006993006993007,
+      "reviewed_unplanted": 200,
+      "random_expected_recovered": 14.270062805303558,
+      "random_seeded_recovered": 15,
+      "random_recovered_95pct_prediction_interval": [
+        8,
+        21
+      ],
+      "random_upper_tail_p": 1.0613318025556383e-53,
+      "enrichment_vs_random_expectation": 6.026602767861509,
+      "reviewed_plants_with_positive_clean_score": 0,
+      "by_type": {
+        "atom_displacement": {
+          "planted": 48,
+          "recovered": 24
+        },
+        "formation_energy_unit_error": {
+          "planted": 48,
+          "recovered": 47
+        },
+        "energy_from_another_material": {
+          "planted": 47,
+          "recovered": 15
+        }
+      },
+      "displacement_breakdown": {
+        "overlap": {
+          "planted": 24,
+          "recovered": 24
+        },
+        "shift_0_20_angstrom": {
+          "planted": 24,
+          "recovered": 0
+        }
+      },
+      "by_dataset": {
+        "MP-20": {
+          "test_rows": 1487,
+          "planted": 74,
+          "reviewed": 157,
+          "recovered": 46
+        },
+        "MPTS-52": {
+          "test_rows": 1379,
+          "planted": 69,
+          "reviewed": 129,
+          "recovered": 40
+        }
+      }
+    }
+  ],
+  "single_record_budgets": [
+    {
+      "budget_percent": 1,
+      "review_count": 28,
+      "recovered": 28,
+      "recall": 0.1958041958041958,
+      "precision": 1.0,
+      "reviewed_unplanted": 0,
+      "random_expected_recovered": 1.3970690858339148,
+      "random_seeded_recovered": 1,
+      "random_recovered_95pct_prediction_interval": [
+        0,
+        4
+      ],
+      "random_upper_tail_p": 2.3634377773319217e-38,
+      "enrichment_vs_random_expectation": 20.041958041958043,
+      "reviewed_plants_with_positive_clean_score": 0,
+      "by_type": {
+        "atom_displacement": {
+          "planted": 48,
+          "recovered": 24
+        },
+        "formation_energy_unit_error": {
+          "planted": 48,
+          "recovered": 4
+        },
+        "energy_from_another_material": {
+          "planted": 47,
+          "recovered": 0
+        }
+      },
+      "displacement_breakdown": {
+        "overlap": {
+          "planted": 24,
+          "recovered": 24
+        },
+        "shift_0_20_angstrom": {
+          "planted": 24,
+          "recovered": 0
+        }
+      },
+      "by_dataset": {
+        "MP-20": {
+          "test_rows": 1487,
+          "planted": 74,
+          "reviewed": 15,
+          "recovered": 15
+        },
+        "MPTS-52": {
+          "test_rows": 1379,
+          "planted": 69,
+          "reviewed": 13,
+          "recovered": 13
+        }
+      }
+    },
+    {
+      "budget_percent": 5,
+      "review_count": 143,
+      "recovered": 72,
+      "recall": 0.5034965034965035,
+      "precision": 0.5034965034965035,
+      "reviewed_unplanted": 71,
+      "random_expected_recovered": 7.135031402651779,
+      "random_seeded_recovered": 6,
+      "random_recovered_95pct_prediction_interval": [
+        3,
+        12
+      ],
+      "random_upper_tail_p": 1.5840992679330296e-62,
+      "enrichment_vs_random_expectation": 10.091055797349505,
+      "reviewed_plants_with_positive_clean_score": 0,
+      "by_type": {
+        "atom_displacement": {
+          "planted": 48,
+          "recovered": 24
+        },
+        "formation_energy_unit_error": {
+          "planted": 48,
+          "recovered": 47
+        },
+        "energy_from_another_material": {
+          "planted": 47,
+          "recovered": 1
+        }
+      },
+      "displacement_breakdown": {
+        "overlap": {
+          "planted": 24,
+          "recovered": 24
+        },
+        "shift_0_20_angstrom": {
+          "planted": 24,
+          "recovered": 0
+        }
+      },
+      "by_dataset": {
+        "MP-20": {
+          "test_rows": 1487,
+          "planted": 74,
+          "reviewed": 78,
+          "recovered": 37
+        },
+        "MPTS-52": {
+          "test_rows": 1379,
+          "planted": 69,
+          "reviewed": 65,
+          "recovered": 35
+        }
+      }
+    },
+    {
+      "budget_percent": 10,
+      "review_count": 286,
+      "recovered": 74,
+      "recall": 0.5174825174825175,
+      "precision": 0.25874125874125875,
+      "reviewed_unplanted": 212,
+      "random_expected_recovered": 14.270062805303558,
+      "random_seeded_recovered": 15,
+      "random_recovered_95pct_prediction_interval": [
+        8,
+        21
+      ],
+      "random_upper_tail_p": 2.0429061165519192e-39,
+      "enrichment_vs_random_expectation": 5.185681451415717,
+      "reviewed_plants_with_positive_clean_score": 0,
+      "by_type": {
+        "atom_displacement": {
+          "planted": 48,
+          "recovered": 24
+        },
+        "formation_energy_unit_error": {
+          "planted": 48,
+          "recovered": 47
+        },
+        "energy_from_another_material": {
+          "planted": 47,
+          "recovered": 3
+        }
+      },
+      "displacement_breakdown": {
+        "overlap": {
+          "planted": 24,
+          "recovered": 24
+        },
+        "shift_0_20_angstrom": {
+          "planted": 24,
+          "recovered": 0
+        }
+      },
+      "by_dataset": {
+        "MP-20": {
+          "test_rows": 1487,
+          "planted": 74,
+          "reviewed": 154,
+          "recovered": 38
+        },
+        "MPTS-52": {
+          "test_rows": 1379,
+          "planted": 69,
+          "reviewed": 132,
+          "recovered": 36
+        }
+      }
+    }
+  ],
+  "source_rows_by_dataset": {
+    "MP-20": 45229,
+    "MPTS-52": 40476
+  },
+  "sample_rows_by_dataset": {
+    "MP-20": 3007,
+    "MPTS-52": 2698
+  },
+  "sample_percent_target": 7
+}

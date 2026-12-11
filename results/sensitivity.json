@@ -1,0 +1,423 @@
+{
+  "scope": "Post-hoc sensitivity follow-up on all 24 known misses from the held-out 0.20 \u00c5 shift cohort",
+  "selection": {
+    "seed": 1739,
+    "sample_percent_target": 7,
+    "source_rows_by_dataset": {
+      "MP-20": 45229,
+      "MPTS-52": 40476
+    },
+    "sample_rows_by_dataset": {
+      "MP-20": 3007,
+      "MPTS-52": 2698
+    },
+    "input_rows": 5705,
+    "calibration_rows": 2839,
+    "test_rows": 2866,
+    "groups": {
+      "calibration": 2195,
+      "test": 2233
+    },
+    "planted": 143
+  },
+  "pairs": 24,
+  "structures_inferred": 48,
+  "model": {
+    "model": "MACE-MP-0 small (original release)",
+    "checkpoint_url": "https://github.com/ACEsuit/mace-mp/releases/download/mace_mp_0/2023-12-10-mace-128-L0_energy_epoch-249.model",
+    "checkpoint_sha256": "2ddb079cee0e131eaaf6912ba581b394551ead283e95c99cfe78c605d10b5736",
+    "packages": {
+      "mace-torch": "0.3.17",
+      "torch": "2.15.0",
+      "ase": "3.30.0"
+    },
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1,
+    "engine": "MACECalculator (ASE/PyTorch)"
+  },
+  "paired_force_response": {
+    "max_force_eV_per_A": {
+      "increased": 24,
+      "median_original": 0.10806684692791418,
+      "median_shifted": 0.8984489189918574,
+      "median_paired_change": 0.6916026453176399
+    },
+    "rms_force_eV_per_A": {
+      "increased": 24,
+      "median_original": 0.07078681929122022,
+      "median_shifted": 0.39701730502126187,
+      "median_paired_change": 0.33925751090820067
+    }
+  },
+  "absolute_max_force_rule": {
+    "operator": ">",
+    "threshold_eV_per_A": 0.5,
+    "original_flagged": 0,
+    "shifted_flagged": 19,
+    "crossed_up": 19,
+    "crossed_down": 0
+  },
+  "measurements": [
+    {
+      "dataset": "MP-20",
+      "split": "test",
+      "id": "mp-865210",
+      "original": {
+        "record_sha256": "7c344ac18244de91ea58f64272c8196733d774f830016bf4d56d487e722677d7",
+        "max_force_eV_per_A": 2.7092044428429197e-15,
+        "rms_force_eV_per_A": 1.7045975590861285e-15
+      },
+      "shifted": {
+        "record_sha256": "55c8bd935270d106e8547db29206792ec09b0d2012d05baeec5979aecbdc6dd1",
+        "max_force_eV_per_A": 0.6059775924774986,
+        "rms_force_eV_per_A": 0.35485626112050933
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "test",
+      "id": "mp-981214",
+      "original": {
+        "record_sha256": "7c435d2da2117edd02d3c772cb2640d21ecf44f091d848823d4f12bc26b172a4",
+        "max_force_eV_per_A": 7.475835683582037e-06,
+        "rms_force_eV_per_A": 4.316175744290629e-06
+      },
+      "shifted": {
+        "record_sha256": "2761df73c0956f6bb89cc8daf32ac0afd02bbb1e069f55376aa7b03fbf044118",
+        "max_force_eV_per_A": 0.2519422906322937,
+        "rms_force_eV_per_A": 0.13867516620885062
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "id": "mp-1027641",
+      "original": {
+        "record_sha256": "241f491446f64a63412013fcc2a713b096144ab6ccb83421a5518a3100df4767",
+        "max_force_eV_per_A": 0.08226141740303308,
+        "rms_force_eV_per_A": 0.04547629946052452
+      },
+      "shifted": {
+        "record_sha256": "5e78d59baa5a25b7b1d1f655a4904022d39ca9b2d53d12fa068aaf542358c154",
+        "max_force_eV_per_A": 2.918730064325225,
+        "rms_force_eV_per_A": 1.0422791105855724
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "id": "mp-1188929",
+      "original": {
+        "record_sha256": "077ec1bd4617e5231aac83501a7bc21bfe31c9ce7836cc078ce1faf539748eff",
+        "max_force_eV_per_A": 0.1868324443519835,
+        "rms_force_eV_per_A": 0.14574880028647152
+      },
+      "shifted": {
+        "record_sha256": "f9b7aaaa60543b256a57e905cc8359095e476463f043d9bb2aed826f22e23025",
+        "max_force_eV_per_A": 0.8448166210338258,
+        "rms_force_eV_per_A": 0.2567653599515461
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "id": "mp-1189650",
+      "original": {
+        "record_sha256": "7b0a5f2d65dfeb7eb56f2b89af7fe87be1cf9eddab3d17fdc76263cfc8ec6f45",
+        "max_force_eV_per_A": 0.10765830390097941,
+        "rms_force_eV_per_A": 0.06328521597420289
+      },
+      "shifted": {
+        "record_sha256": "7c6d4e9e8646a41e3cdaf9e4fd616c8f4601cd51f0e28790ae2267e8fe697130",
+        "max_force_eV_per_A": 2.8961960779354303,
+        "rms_force_eV_per_A": 0.7854190473737848
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "id": "mp-22133",
+      "original": {
+        "record_sha256": "3a4bd28172e14d09e5cfce38883c1d506287dff146af0779750ec16a6bdfbdf3",
+        "max_force_eV_per_A": 0.16988141829770492,
+        "rms_force_eV_per_A": 0.10744244279211038
+      },
+      "shifted": {
+        "record_sha256": "1f6865ad5367921be813af3a35ad7838af3eeadb49d5a6cfc6437035f76bc36f",
+        "max_force_eV_per_A": 0.5313231226971491,
+        "rms_force_eV_per_A": 0.3285360479589959
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "id": "mp-556609",
+      "original": {
+        "record_sha256": "9c876dfc05d2c64d035098d480e5b6b009be3b8398ddec2e56c3e8f9bca3d73e",
+        "max_force_eV_per_A": 0.3099869281062337,
+        "rms_force_eV_per_A": 0.14957854747793825
+      },
+      "shifted": {
+        "record_sha256": "73dfbce940de2b6b1e7eaad84c00c5984e62636ef707f7e9bfb3464b9351377d",
+        "max_force_eV_per_A": 0.31812512671431065,
+        "rms_force_eV_per_A": 0.1536323223730919
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "id": "mp-625521",
+      "original": {
+        "record_sha256": "1412eae23cfc06e577c7a19318be82ae60874b7500dfdc9698b78e1b0c266201",
+        "max_force_eV_per_A": 0.10847538995484897,
+        "rms_force_eV_per_A": 0.08199506468785285
+      },
+      "shifted": {
+        "record_sha256": "6f121590e82d3d7148a2a09831ce19e52cdd75d6c8f8cd04bd6136d700878f8c",
+        "max_force_eV_per_A": 1.9483889898946793,
+        "rms_force_eV_per_A": 1.0724138962519936
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "id": "mp-863250",
+      "original": {
+        "record_sha256": "283a167e95df1459f19e53e3c02acc5b09883ff91b9c4bd7c1985d3d1f59ef9b",
+        "max_force_eV_per_A": 4.546158520840238e-15,
+        "rms_force_eV_per_A": 2.842540386037932e-15
+      },
+      "shifted": {
+        "record_sha256": "2c327e66499cea7a1251c58d96e50f126d6c92c13d5a6b9b5a123eb15c57d8ec",
+        "max_force_eV_per_A": 1.1065170510947477,
+        "rms_force_eV_per_A": 0.6682865105080035
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "id": "mp-979968",
+      "original": {
+        "record_sha256": "8e7a8458b5a1942eca246567d181b028a837d45e8dad3d908eccf2c26d40cc16",
+        "max_force_eV_per_A": 1.6626059511061804e-15,
+        "rms_force_eV_per_A": 1.0240413258334518e-15
+      },
+      "shifted": {
+        "record_sha256": "0cf83508daa06971dd0dcd6c88834e2b95885596f8c9c13f87f1f1f534e4b73a",
+        "max_force_eV_per_A": 0.6709602062245432,
+        "rms_force_eV_per_A": 0.38880964627680475
+      }
+    },
+    {
+      "dataset": "MP-20",
+      "split": "val",
+      "id": "mp-3443",
+      "original": {
+        "record_sha256": "c2949ce72384fb2650bd22c488355741c20ff02a546e7caa924ee19bdaaee5a0",
+        "max_force_eV_per_A": 0.03547169404908171,
+        "rms_force_eV_per_A": 0.02679115854754948
+      },
+      "shifted": {
+        "record_sha256": "eacb8dad6062662e3affaf9c67a047704a455ca4eaa395ea30378e4cd6709d4f",
+        "max_force_eV_per_A": 2.2286097538214658,
+        "rms_force_eV_per_A": 0.7438848001253953
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "test",
+      "id": "mp-1192750",
+      "original": {
+        "record_sha256": "81508cac3839c173b24a36286c3c4cfa3e18a5080d68aecf5fc05df83850b77b",
+        "max_force_eV_per_A": 0.20640003764831294,
+        "rms_force_eV_per_A": 0.07986868856389437
+      },
+      "shifted": {
+        "record_sha256": "21550b45765f8aa77d9da46ea1420251e0382e793362ff01f7e22719ea24c2ee",
+        "max_force_eV_per_A": 0.3102568683130196,
+        "rms_force_eV_per_A": 0.10081938470827484
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "test",
+      "id": "mp-560553",
+      "original": {
+        "record_sha256": "e03521fecddad2714782e011852b33a76c3bbe2ec7db70429ac1327bcd98fcf5",
+        "max_force_eV_per_A": 0.07114517432908861,
+        "rms_force_eV_per_A": 0.036868594658072386
+      },
+      "shifted": {
+        "record_sha256": "1c1f0f08d496127494cf8bd23f2f8b1785f77f7d29bef4902312fba8cef43627",
+        "max_force_eV_per_A": 12.258914193017484,
+        "rms_force_eV_per_A": 2.8572768768112042
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "train",
+      "id": "mp-1192639",
+      "original": {
+        "record_sha256": "8ae0d0b77e31c1fbcb5d118f59515ae87d5625ad5af7872ab2efdd9296cc37f4",
+        "max_force_eV_per_A": 0.10550855752699465,
+        "rms_force_eV_per_A": 0.07250088880870187
+      },
+      "shifted": {
+        "record_sha256": "71f2b08c7344daa4e4cac383125fa16e432c74c2440cefc11cbff2648d0eecde",
+        "max_force_eV_per_A": 0.2720663706834824,
+        "rms_force_eV_per_A": 0.09786016890192374
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "train",
+      "id": "mp-2077",
+      "original": {
+        "record_sha256": "901e211450d5783f5de448a51fc00b098743142ac38d90d8da55af1c5ae99352",
+        "max_force_eV_per_A": 4.8433280626689465e-16,
+        "rms_force_eV_per_A": 4.742684492048786e-16
+      },
+      "shifted": {
+        "record_sha256": "1c1ea6159f12fae06e2b41cf564749b05fecc3655d5eab9ce2a4584e79cd24ce",
+        "max_force_eV_per_A": 0.5115945770711878,
+        "rms_force_eV_per_A": 0.5115945770711878
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "train",
+      "id": "mp-21076",
+      "original": {
+        "record_sha256": "35c3e6c21100fcff7c04cb38122232589eb307782d67b5ce4048ae0c31bbf4ee",
+        "max_force_eV_per_A": 3.634393573068774e-15,
+        "rms_force_eV_per_A": 2.1950848169703518e-15
+      },
+      "shifted": {
+        "record_sha256": "1738f3da64a4acbb069fc74eeec483d4f06b55c0e53cf83be50fc342e560c1b8",
+        "max_force_eV_per_A": 1.294120008141511,
+        "rms_force_eV_per_A": 0.6956426440412272
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "train",
+      "id": "mp-2847",
+      "original": {
+        "record_sha256": "4f39803a449cdeb807700f88d0de631b3ffd81fab4e4ae1b4f54a4e2c9120af6",
+        "max_force_eV_per_A": 0.14826971752072296,
+        "rms_force_eV_per_A": 0.06907274977373856
+      },
+      "shifted": {
+        "record_sha256": "f4f55940fdb443bcaaf49505fb9bd564cc4acd5db0f20f8e15432acbf85f0033",
+        "max_force_eV_per_A": 1.6285111034009805,
+        "rms_force_eV_per_A": 0.39273151046963223
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "train",
+      "id": "mp-30782",
+      "original": {
+        "record_sha256": "b715c27b870f4bcba9c877a71b52c5ebfec00bdfce6258a390785421ca641108",
+        "max_force_eV_per_A": 0.07463646541934306,
+        "rms_force_eV_per_A": 0.04459594033534561
+      },
+      "shifted": {
+        "record_sha256": "f23be399690e1190e09e64b3b4190af415308a660b7dfa2edc15c618eb360e8c",
+        "max_force_eV_per_A": 0.5154842380359131,
+        "rms_force_eV_per_A": 0.1103019608462939
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "train",
+      "id": "mp-640956",
+      "original": {
+        "record_sha256": "cdb58153955c5c34cbb6adf4906f36a77d2f8bfb8a23aa14850f8a700f784201",
+        "max_force_eV_per_A": 0.2571995992635845,
+        "rms_force_eV_per_A": 0.21607944905056273
+      },
+      "shifted": {
+        "record_sha256": "e4def041c8ea3be3638d75e7babd13779f589064001d068c56280707666e92f1",
+        "max_force_eV_per_A": 1.1621705146838803,
+        "rms_force_eV_per_A": 0.4038515504332728
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "train",
+      "id": "mp-707727",
+      "original": {
+        "record_sha256": "04192e481222aba2131a0f62ba2db86d325c6196e1fb5e2097f5ec63bf47ce2a",
+        "max_force_eV_per_A": 0.24589751623147454,
+        "rms_force_eV_per_A": 0.13259711999396287
+      },
+      "shifted": {
+        "record_sha256": "2f4c0176de4471c0fc090d1576d34a4811a50230330dd8e813a6584e6159d30e",
+        "max_force_eV_per_A": 0.7478536006364521,
+        "rms_force_eV_per_A": 0.23141829975013053
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "val",
+      "id": "mp-22620",
+      "original": {
+        "record_sha256": "63026d5eeca2854f88eec4472072d55fed095ea9e0ea7c5f8a0942f86e37036e",
+        "max_force_eV_per_A": 0.23983613253915081,
+        "rms_force_eV_per_A": 0.12491609090377576
+      },
+      "shifted": {
+        "record_sha256": "ecafc2275448693e3f80aa0048330d266af6b7ff21ceb3bfbba43d70852e9890",
+        "max_force_eV_per_A": 0.9520812169498891,
+        "rms_force_eV_per_A": 0.40130309957289145
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "val",
+      "id": "mp-558387",
+      "original": {
+        "record_sha256": "51da83eb0b53038c1eb3d88f6942c6cf50c1297cc86c9331881951cf5b80a29c",
+        "max_force_eV_per_A": 0.26427582151396256,
+        "rms_force_eV_per_A": 0.17848319531318524
+      },
+      "shifted": {
+        "record_sha256": "62576de612ced5aa4290a3f8681e49275583b4be7152b47e1e0d0727175c0a3a",
+        "max_force_eV_per_A": 6.338670061007287,
+        "rms_force_eV_per_A": 2.0330167404780757
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "val",
+      "id": "mp-600604",
+      "original": {
+        "record_sha256": "5adc05f55ac66bf76a04e47aff4ec02c0c22589fd2ba159eb5765612374ea593",
+        "max_force_eV_per_A": 0.18464325263785894,
+        "rms_force_eV_per_A": 0.15076058447018223
+      },
+      "shifted": {
+        "record_sha256": "8176da895ea4ba47decbab22d20e46e8bb4eccf413e74478e3497a1ea373730e",
+        "max_force_eV_per_A": 1.8486815288094252,
+        "rms_force_eV_per_A": 1.416070858133573
+      }
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "val",
+      "id": "mp-643791",
+      "original": {
+        "record_sha256": "bba73591f5b6fef08d3f21678c4e614f778ffce54755ca2cc321ba8268308134",
+        "max_force_eV_per_A": 0.18013176493685124,
+        "rms_force_eV_per_A": 0.12996488572208084
+      },
+      "shifted": {
+        "record_sha256": "53f58a811a21c0b294b8c8e926806128c91de1ec40857f041d0968083f9402fc",
+        "max_force_eV_per_A": 0.37803591219154536,
+        "rms_force_eV_per_A": 0.18032801514504443
+      }
+    }
+  ]
+}

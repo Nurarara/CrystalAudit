@@ -1,0 +1,3 @@
+# Formation-energy drift
+
+All 27 shared-ID pairs with an absolute formation-energy difference of at least 0.10 eV/atom have identical raw CIF text in both exports. Every signed difference (MPTS-52 minus MP-20) is positive. The offsets, rounded to six decimals, are +0.100600 (18 pairs, including `mp-1020122`), +0.111778 (4, including `mp-1190311`), +0.125750 (2, including `mp-28406`), +0.167667 (1, `mp-27726`), and +0.251500 eV/atom (2, `mp-28096` and `mp-28099`). The exports provide no calculation-task or correction lineage for these labels, so the repeated offsets leave the cause unresolved. Run `python data/rebuild.py` and then `python drift_check.py` from the project root to reproduce the comparison.

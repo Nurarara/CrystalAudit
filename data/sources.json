@@ -1,0 +1,139 @@
+{
+  "splits": [
+    {
+      "dataset": "MP-20",
+      "split": "train",
+      "records": 27136,
+      "columns": [
+        "",
+        "material_id",
+        "formation_energy_per_atom",
+        "band_gap",
+        "pretty_formula",
+        "e_above_hull",
+        "elements",
+        "cif",
+        "spacegroup.number"
+      ],
+      "git_blob_sha1": "b1c9d498565ac2fd8d075a51ff2ef5e51ba6c21f",
+      "raw_url": "https://raw.githubusercontent.com/txie-93/cdvae/f857f598d6f6cca5dc1ea0582d228f12dcc2c2ea/data/mp_20/train.csv"
+    },
+    {
+      "dataset": "MP-20",
+      "split": "val",
+      "records": 9047,
+      "columns": [
+        "",
+        "material_id",
+        "formation_energy_per_atom",
+        "band_gap",
+        "pretty_formula",
+        "e_above_hull",
+        "elements",
+        "cif",
+        "spacegroup.number"
+      ],
+      "git_blob_sha1": "7efe4d7ebeb4f460ceaad35e5326c42111d9c9a1",
+      "raw_url": "https://raw.githubusercontent.com/txie-93/cdvae/f857f598d6f6cca5dc1ea0582d228f12dcc2c2ea/data/mp_20/val.csv"
+    },
+    {
+      "dataset": "MP-20",
+      "split": "test",
+      "records": 9046,
+      "columns": [
+        "",
+        "material_id",
+        "formation_energy_per_atom",
+        "band_gap",
+        "pretty_formula",
+        "e_above_hull",
+        "elements",
+        "cif",
+        "spacegroup.number"
+      ],
+      "git_blob_sha1": "5dc643041df53f5ce4970a79930ad262b4f07acd",
+      "raw_url": "https://raw.githubusercontent.com/txie-93/cdvae/f857f598d6f6cca5dc1ea0582d228f12dcc2c2ea/data/mp_20/test.csv"
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "train",
+      "records": 27380,
+      "columns": [
+        "",
+        "material_id",
+        "theoretical",
+        "energy_above_hull",
+        "formation_energy_per_atom",
+        "year",
+        "cif"
+      ],
+      "git_blob_sha1": "28c53b0a0fd3f32fb8078aca8e5b484e372790c6",
+      "raw_url": "https://raw.githubusercontent.com/jiaor17/DiffCSP-PP/e82e7ffa7cb2a383bde69b067a343ca137d73e47/data/mpts_52/train.csv"
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "val",
+      "records": 5000,
+      "columns": [
+        "",
+        "material_id",
+        "theoretical",
+        "energy_above_hull",
+        "formation_energy_per_atom",
+        "year",
+        "cif"
+      ],
+      "git_blob_sha1": "a377ba0ca7bee37ee69d9f50f8362eaa35d9f690",
+      "raw_url": "https://raw.githubusercontent.com/jiaor17/DiffCSP-PP/e82e7ffa7cb2a383bde69b067a343ca137d73e47/data/mpts_52/val.csv"
+    },
+    {
+      "dataset": "MPTS-52",
+      "split": "test",
+      "records": 8096,
+      "columns": [
+        "",
+        "material_id",
+        "theoretical",
+        "energy_above_hull",
+        "formation_energy_per_atom",
+        "year",
+        "cif"
+      ],
+      "git_blob_sha1": "2e8af159618f63be346b6527f155514323964423",
+      "raw_url": "https://raw.githubusercontent.com/jiaor17/DiffCSP-PP/e82e7ffa7cb2a383bde69b067a343ca137d73e47/data/mpts_52/test.csv"
+    }
+  ],
+  "labels": {
+    "energy": {
+      "source_column": "formation_energy_per_atom",
+      "units": "eV/atom",
+      "both_datasets": true,
+      "interpretation": "Same named Materials Project formation-energy quantity from separately published snapshots. Release, underlying task, and correction lineage are not encoded per CSV row; differences are benchmark label discrepancies and alone do not establish a pipeline bug."
+    },
+    "gap": {
+      "source_column": "band_gap",
+      "units": "eV",
+      "both_datasets": false,
+      "interpretation": "Only CDVAE MP-20 publishes band_gap. MPTS-52 nulls represent the absent column and are not filled or treated as zero."
+    }
+  },
+  "sources": {
+    "MP-20": {
+      "repository": "https://github.com/txie-93/cdvae",
+      "revision": "f857f598d6f6cca5dc1ea0582d228f12dcc2c2ea",
+      "repository_license": "https://github.com/txie-93/cdvae/blob/f857f598d6f6cca5dc1ea0582d228f12dcc2c2ea/LICENSE",
+      "repository_license_name": "MIT",
+      "data_terms": "The repository license is MIT. Upstream Materials Project dataset terms and attribution apply separately.",
+      "upstream_terms": "https://materialsproject.org/about/terms"
+    },
+    "MPTS-52": {
+      "repository": "https://github.com/jiaor17/DiffCSP-PP",
+      "revision": "e82e7ffa7cb2a383bde69b067a343ca137d73e47",
+      "repository_license": "https://github.com/jiaor17/DiffCSP-PP/blob/e82e7ffa7cb2a383bde69b067a343ca137d73e47/LICENSE",
+      "repository_license_name": "MIT",
+      "data_terms": "The repository license is MIT. Upstream Materials Project dataset terms and attribution apply separately.",
+      "upstream_terms": "https://materialsproject.org/about/terms"
+    }
+  },
+  "normalization": "Source CSV row order and split are retained. P1 sites are already expanded. CIF lattice lengths and angles are converted to right-handed Cartesian row vectors in angstroms. Fractional coordinates and site order are retained. Unsupported structures retain row identity and raw labels, with null cell, empty sites, and a parse_error."
+}

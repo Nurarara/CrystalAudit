@@ -1,0 +1,930 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>CrystalAudit · Materials review</title>
+
+<style>
+
+:root{--paper:#f5f1e9;--ink:#25201f;--muted:#695d59;--line:#ded4c9;--deep:#291d2b;--accent:#7b3f62;--lime:#e4e9a7;--white:#fcfaf5;--serif:Georgia,serif}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,sans-serif}button,select,input{font:inherit}button,select{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #a36192;outline-offset:3px}h1,h2,h3,p{margin:0}button{color:inherit}header{border-bottom:1px solid var(--line)}.wrap{max-width:1450px;margin:auto;padding:0 4vw}.bar{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:740;text-decoration:none}.mark{width:23px;height:23px;border:1.5px solid var(--accent);transform:rotate(30deg);display:grid;place-items:center}.mark:after{content:'';width:8px;height:8px;background:var(--accent)}nav{display:flex;gap:24px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:13px}nav a:hover{text-decoration:underline}.hero{padding:42px 0 35px;display:flex;align-items:end;justify-content:space-between;gap:28px}.eyebrow,.label{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.eyebrow{color:var(--accent);margin-bottom:9px}h1{font:400 clamp(43px,6vw,93px)/.98 var(--serif);letter-spacing:-.055em}.hero p:not(.eyebrow){max-width:580px;margin-top:15px;color:var(--muted);font-size:15px}.hero-count{font:400 36px/1 var(--serif);text-align:right;white-space:nowrap}.hero-count span{display:block;margin-top:8px;color:var(--muted);font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}.findings{margin:0 0 18px}.findings h2{font:400 23px var(--serif);margin-bottom:8px}.finding-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.finding{width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--accent);padding:9px 12px}.finding:hover{background:#efe6ed}.finding strong{display:block}.finding span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.workspace{display:grid;grid-template-columns:minmax(240px, .83fr) minmax(330px,1.65fr) minmax(240px,.9fr);border:1px solid var(--line);background:var(--white);min-height:565px}.queue,.detail{padding:18px;min-width:0}.queue h2,.detail h2{font:400 25px var(--serif)}.queue-top,.detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.subtle{color:var(--muted);font-size:12px}.filters{display:grid;gap:7px;margin-bottom:10px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{min-width:0;width:100%;border:1px solid var(--line);background:var(--white);border-radius:3px;padding:7px 8px;color:var(--ink)}.list{max-height:385px;overflow:auto;overscroll-behavior:contain}.record{border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 7px}.record:hover,.record[aria-current=true]{background:#efe6ed}.record[aria-current=true]{box-shadow:inset 3px 0 var(--accent)}.record strong,.record small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.record small{color:var(--muted);font-size:11px}.pill{font-size:11px;border-radius:20px;padding:3px 7px;background:#ece5db;white-space:nowrap}.pill.flag{background:#f0dbe7;color:#632d4a}.stage{background:radial-gradient(ellipse at 50% 44%,#413148 0%,var(--deep) 71%);color:#faf3f1;position:relative;min-height:550px;display:flex;flex-direction:column;overflow:hidden}.stage-head{position:relative;z-index:1;padding:18px 20px;display:flex;justify-content:space-between;align-items:start;gap:8px;pointer-events:none}.stage-head h2{font:400 33px/1.05 var(--serif);overflow-wrap:anywhere}.stage-head .label{color:#d9c5d9;margin-bottom:6px}.stage-head .subtle{color:#e2d1df}.stage-controls{display:flex;gap:5px;pointer-events:auto}.stage-controls button{border:1px solid #9b7d9b;background:#35253a;color:#fff;border-radius:3px;padding:5px 8px;min-width:28px}.stage-controls button:hover{background:#634763}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.stage-foot{pointer-events:none;position:relative;z-index:1;margin-top:auto;padding:18px 20px;color:#e2d1df;font-size:11px}.legend{display:flex;gap:5px 12px;flex-wrap:wrap;margin-bottom:5px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}.detail{max-height:565px;overflow:auto}.metrics{margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.metrics div{background:#f1ebe3;padding:8px}.metrics dt{color:var(--muted);font-size:11px}.metrics dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere}.issues{list-style:none;margin:4px 0 14px;padding:0}.issues li{border-bottom:1px solid var(--line);padding:9px 0;font-size:12px;overflow-wrap:anywhere}.issues b{display:block;color:#723553}.review{padding-top:10px;border-top:1px solid var(--line)}.review .field{margin:6px 0}.action{background:var(--deep);border:1px solid var(--deep);color:white;border-radius:3px;padding:7px 10px;font-weight:650;font-size:12px}.action:hover{background:#553651}.range{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;color:var(--muted);font-size:11px}.range input{width:100%;accent-color:var(--accent)}.section{margin:36px 0}.section h2{font:400 36px/1.1 var(--serif);letter-spacing:-.035em;margin-bottom:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--white);border:1px solid var(--line);padding:16px;overflow-wrap:anywhere}.card h3{font:400 22px var(--serif);margin-bottom:8px}.card dl{margin:0}.card dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0}.card dt{color:var(--muted)}.card dd{margin:0;text-align:right}.methods{background:#ebe2e5;border-top:1px solid #d8c5d2;padding:28px 22px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.methods h3{font:400 22px var(--serif);margin:0 0 7px}.methods p+p{margin-top:9px}footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted)}.empty{padding:14px 5px;color:var(--muted)}[hidden]{display:none!important}
+
+@media(max-width:1060px){.workspace{grid-template-columns:minmax(215px,.8fr) minmax(320px,1.4fr)}.detail{grid-column:1/-1;max-height:none;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}.stage{min-height:510px}}
+
+@media(max-width:660px){.finding-list{grid-template-columns:1fr}.wrap{padding:0 16px}.bar{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:12px;gap:9px}nav{gap:16px}.hero{padding:28px 0;align-items:start;flex-direction:column;gap:14px}.hero-count{text-align:left;font-size:27px}.workspace{grid-template-columns:1fr}.list{max-height:185px}.stage{min-height:390px}.detail{display:block}.methods{grid-template-columns:1fr}.section{margin:28px 0}}
+
+</style>
+
+<script src="data.js"></script>
+
+</head>
+
+<body>
+
+<header><div class="wrap bar"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>CrystalAudit</a><nav aria-label="Sections"><a href="#review">Review</a><a href="#datasets">Datasets</a><a href="#evaluation">Evaluation</a><a href="#method">Method</a><a href="https://github.com/Nurarara/CrystalAudit">Source code</a><a id="dossier-link" download="REVIEW.md" hidden>Review dossier</a><a id="queue-link" download="ranked-queue.csv" hidden>Full queue CSV</a></nav></div></header>
+
+<main class="wrap">
+
+<div class="hero"><div><p class="eyebrow">Materials data quality</p><h1>Crystal structure audit</h1><p id="intro">Inspect unit cells, review screening evidence, and record a disposition.</p></div><div class="hero-count" id="totals"></div></div>
+
+<div id="load-error" class="card" role="alert" hidden>Audit data could not be loaded. Keep data.js next to this HTML file.</div>
+
+<section class="findings" id="findings" aria-labelledby="findings-title" hidden><h2 id="findings-title">Investigate a finding</h2><div class="finding-list" id="finding-list"></div></section>
+<div class="workspace" id="review">
+
+<aside class="queue" aria-label="Review queue">
+
+<div class="queue-top"><h2>Review queue</h2><span id="queue-count" class="subtle" aria-live="polite"></span></div>
+
+<div class="filters">
+
+<input class="field" id="search" type="search" aria-label="Search records" placeholder="Search formula, ID or evidence">
+
+<div class="columns"><select class="field" id="dataset-filter" aria-label="Dataset"><option value="">All datasets</option></select><select class="field" id="state-filter" aria-label="Queue status"><option value="">All records</option><option value="flagged">Base flags</option><option value="clear">No base flags</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="force">Force alert (&gt;0.5 eV/Å)</option><option value="unmeasured">Force unmeasured</option></select></div>
+
+<select class="field" id="sort-order" aria-label="Sort queue"><option value="rank">Original global rank</option><option value="force">Maximum force, highest first</option></select><p class="subtle" id="force-summary"></p>
+
+<label class="range" id="threshold-control">Minimum score <input id="threshold" type="range" min="0" max="1" value="0" step="0.01"><output id="threshold-value">0</output></label>
+
+</div>
+
+<div id="records" class="list"></div>
+
+</aside>
+
+<section class="stage" aria-label="Crystal structure">
+
+<canvas id="crystal" tabindex="0" aria-label="Interactive unit cell. Arrow keys rotate, plus and minus zoom, and 0 resets the view."></canvas>
+
+<div class="stage-head"><div><p class="label">Unit cell</p><h2 id="formula">—</h2><p class="subtle" id="record-id"></p></div><div class="stage-controls"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="reset">Reset</button></div></div>
+
+<div class="stage-foot"><div id="legend" class="legend"></div><span id="stage-help">Drag to rotate · Scroll or use + / − to zoom</span></div>
+
+</section>
+
+<aside class="detail" aria-label="Selected record evidence">
+
+<div><div class="detail-top"><h2>Screening evidence</h2></div><dl class="metrics" id="metrics"></dl><ul class="issues" id="issues"></ul><div id="source-links" class="subtle"></div></div>
+
+<div class="review"><label class="label" for="disposition">Disposition</label><select id="disposition" class="field"><option value="">Unreviewed</option><option>Accept</option><option>Investigate</option><option>Exclude</option></select><label for="review-note" class="label">Reviewer note</label><input id="review-note" class="field" placeholder="Optional"><button type="button" class="action" id="export">Export reviews</button><p class="subtle" id="save-status" role="status"></p></div>
+
+</aside>
+
+</div>
+
+<section class="section" id="datasets"><h2>Datasets</h2><div class="cards" id="dataset-cards"></div></section>
+
+<section class="section" id="evaluation"><h2>Evaluation</h2><div class="cards" id="evaluation-cards"></div><p class="subtle" id="sensitivity-note"></p></section>
+
+<section class="section methods" id="method"><div><h3>Method</h3><div id="method-copy"></div><p id="scope"></p><p id="force-note"></p></div><div><h3>Limitations</h3><div id="limit-copy"></div></div></section>
+
+</main>
+
+<footer><div class="wrap">CrystalAudit</div></footer>
+
+<script>
+
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+const source = window.CRYSTAL_AUDIT;
+
+const data = source ?? {};
+
+const records = Array.isArray(data.records) ? data.records : [];
+
+const meta = data.meta ?? {};
+
+const fmt = new Intl.NumberFormat('en', {maximumFractionDigits: 4});
+
+const numeric = value => typeof value === 'number' && Number.isFinite(value);
+
+const display = value => numeric(value) ? formatNumber(value) : String(value ?? '—');
+
+function formatNumber(value) {
+  return value !== 0 && Math.abs(value) < .0001 ? value.toExponential(2) : fmt.format(value);
+}
+const key = record => JSON.stringify([record.dataset, record.id]);
+
+const issuesOf = record => Array.isArray(record?.issues) ? record.issues : [];
+
+const label = value => String(value).replace(/_/g, ' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./, ch => ch.toUpperCase());
+
+const skip = new Set(['dataset', 'name', 'title']);
+
+const type = (tag, value, className) => {
+
+  const element = document.createElement(tag);
+
+  if (value != null) element.textContent = value;
+
+  if (className) element.className = className;
+
+  return element;
+
+};
+
+const status = $('save-status');
+
+let reviews = {};
+
+let storage = true;
+
+const version = meta.review_storage_key ?? ('crystalaudit-reviews-v1:' + JSON.stringify([...new Set(records.map(item => item.dataset))].sort()));
+
+try { reviews = JSON.parse(localStorage.getItem(version) || '{}') || {}; }
+
+catch { storage = false; }
+
+if (!source) $('load-error').hidden = false;
+
+if (meta.title) document.title = meta.title;
+
+if (meta.scope) $('scope').textContent = asValue(meta.scope);
+
+if (meta.forceNote) $('force-note').textContent = asValue(meta.forceNote);
+
+for (const [id, url] of [['dossier-link',meta.dossier],['queue-link',meta.queueUrl]]) {
+
+  if (url) {
+
+    const link = $(id);
+
+    link.href = url;
+
+    link.hidden = false;
+
+  }
+
+}
+
+if (meta.description || meta.subtitle) $('intro').textContent = meta.description || meta.subtitle;
+
+const cardTotals = Array.isArray(data.cards) ? data.cards.map(card => card.records ?? card.count) : [];
+const screenedCount = numeric(meta.totalRecords) ? meta.totalRecords :
+  cardTotals.length && cardTotals.every(numeric) ? cardTotals.reduce((sum,count) => sum+count,0) : null;
+const countLabel = screenedCount > records.length ? 'screened records' : 'records in viewer';
+$('totals').append(document.createTextNode(display(screenedCount ?? records.length)),type('span',countLabel));
+if (screenedCount > records.length) $('totals').append(type('span',display(records.length)+' in the 3D viewer'));
+
+const scores = records.map(item => item.score).filter(numeric);
+
+const min = scores.reduce((low, score) => Math.min(low, score), Infinity);
+
+const max = scores.reduce((high, score) => Math.max(high, score), -Infinity);
+
+const threshold = $('threshold');
+
+$('threshold-control').hidden = !scores.length || min === max;
+
+if (scores.length) {
+
+  threshold.min = min;
+
+  threshold.max = max;
+
+  threshold.step = 'any';
+
+  threshold.value = min;
+
+}
+
+$('threshold-value').textContent = scores.length ? display(min) : '—';
+
+for (const name of [...new Set(records.map(record => record.dataset).filter(Boolean))].sort()) {
+
+  $('dataset-filter').append(new Option(name, name));
+
+}
+
+let selected = null;
+
+let queueLimit = 100;
+
+const reviewed = item => Boolean(reviews[key(item)]?.disposition);
+
+const hasFlags = item => issuesOf(item).length > 0;
+
+const forceThreshold = .5;
+
+const highForce = item => numeric(item?.max_force_eV_per_A) && item.max_force_eV_per_A > forceThreshold;
+const measuredForces = records.map(item => item.max_force_eV_per_A).filter(numeric).sort((a,b) => a-b);
+const middle = Math.floor(measuredForces.length / 2);
+const medianForce = measuredForces.length ? (measuredForces.length % 2 ? measuredForces[middle] : (measuredForces[middle-1] + measuredForces[middle]) / 2) : null;
+$('force-summary').textContent = `Viewer sample: ${display(measuredForces.length)}/${display(records.length)} measured; ${display(records.filter(highForce).length)}/${display(measuredForces.length)} > 0.5 eV/Å; median maximum force ${medianForce === null ? 'unavailable' : display(medianForce) + ' eV/Å'}.`;
+
+const ranked = [...records].sort((a,b) => {
+  if (numeric(a.rank) && numeric(b.rank)) return a.rank - b.rank;
+  return (b.score ?? -Infinity) - (a.score ?? -Infinity) || issuesOf(b).length - issuesOf(a).length;
+});
+
+const searchable = new Map(records.map(item => [item,[item.formula,item.id,item.dataset,item.split,highForce(item) ? 'MACE force residual' : '',...issuesOf(item).flatMap(i=>[i.code,i.detail])].join(' ').toLowerCase()]));
+
+function renderQueue() {
+
+  const query = $('search').value.trim().toLowerCase();
+
+  const name = $('dataset-filter').value;
+
+  const filter = $('state-filter').value;
+
+  const matches = ranked.filter(item => {
+
+    if (name && name !== item.dataset) return false;
+
+    if (query && !searchable.get(item).includes(query)) return false;
+
+    if (scores.length && +threshold.value > min && (!numeric(item.score) || item.score < +threshold.value)) return false;
+
+    if (filter === 'flagged') return hasFlags(item);
+
+    if (filter === 'clear') return !hasFlags(item);
+
+    if (filter === 'force') return highForce(item);
+
+    if (filter === 'unmeasured') return !numeric(item.max_force_eV_per_A);
+
+    if (filter === 'reviewed') return reviewed(item);
+
+    if (filter === 'unreviewed') return !reviewed(item);
+
+    return true;
+
+  });
+
+  if ($('sort-order').value === 'force') matches.sort((a,b) => (numeric(b.max_force_eV_per_A) ? b.max_force_eV_per_A : -Infinity) - (numeric(a.max_force_eV_per_A) ? a.max_force_eV_per_A : -Infinity) || ranked.indexOf(a) - ranked.indexOf(b));
+
+  $('queue-count').textContent = display(matches.length) + ' shown';
+
+  if (!matches.includes(selected)) select(matches[0] || null);
+
+  const list = $('records');
+
+  const fragment = document.createDocumentFragment();
+
+  for (const item of matches.slice(0,queueLimit)) {
+
+    const row = type('button', null, 'record');
+
+    row.type = 'button';
+
+    row.setAttribute('aria-current', String(selected === item));
+
+    const identity = type('span');
+
+    identity.append(type('strong', item.formula || item.id), type('small', [numeric(item.rank) ? '#' + display(item.rank) : null, item.dataset, item.id].filter(Boolean).join(' · ')));
+
+    const count = issuesOf(item).length;
+
+    const signals = [count ? count + (count === 1 ? ' base flag' : ' base flags') : 'No base flags', highForce(item) ? 'Force alert' : numeric(item.max_force_eV_per_A) ? null : 'Force unmeasured', reviewed(item) ? reviews[key(item)].disposition : null].filter(Boolean);
+    row.append(identity, type('span', signals.join(' · '), count || highForce(item) ? 'pill flag' : 'pill'));
+
+    row.addEventListener('click', () => {
+
+      select(item);
+
+      list.querySelector('[aria-current=true]')?.setAttribute('aria-current','false');
+
+      row.setAttribute('aria-current','true');
+
+    });
+
+    fragment.append(row);
+
+  }
+
+  if (matches.length > queueLimit) {
+
+    const more = type('button','Show more records','action');
+
+    more.type = 'button';
+
+    more.addEventListener('click',() => {
+
+      const nextIndex = queueLimit;
+
+      queueLimit += 100;
+
+      renderQueue();
+
+      list.children[nextIndex]?.focus();
+
+    });
+
+    fragment.append(more);
+
+  }
+
+  list.replaceChildren(fragment);
+
+  if (!matches.length) list.append(type('p', 'No records match these filters.', 'empty'));
+
+}
+
+for (const id of ['search','dataset-filter','state-filter','sort-order','threshold']) {
+
+  $(id).addEventListener('input', () => {
+
+    $('threshold-value').textContent = display(+threshold.value);
+
+    queueLimit = 100;
+
+    $('records').scrollTop = 0;
+
+    renderQueue();
+
+  });
+
+}
+
+function putMetrics(entries) {
+
+  $('metrics').replaceChildren(...entries.map(([name, value]) => {
+
+    const box = type('div');
+
+    box.append(type('dt', name), type('dd', display(value)));
+
+    return box;
+
+  }));
+
+}
+
+function select(item) {
+
+  selected = item;
+
+  $('formula').textContent = item?.formula ?? '—';
+
+  $('record-id').textContent = item ? [numeric(item.rank) ? '#' + display(item.rank) : null, item.dataset, item.id].filter(Boolean).join(' · ') : '';
+
+  const entries = item ? [
+
+    ['Evidence score', item.score],
+
+    ['Sites', Array.isArray(item.frac) ? item.frac.length : undefined],
+
+    [meta.energy_label || 'Formation energy (eV/atom)', item.energy],
+
+    [meta.gap_label || 'Band gap (eV)', item.gap],
+
+    ['Split', item.split],
+
+    ['Density (g/cm³)', item.density_g_cm3],
+
+    ['Minimum separation (Å)', item.min_distance_angstrom],
+
+    ['Volume per atom (Å³)', item.volume_per_atom_angstrom3],
+
+    ['MACE max force (eV/Å)', item.max_force_eV_per_A ?? 'Unmeasured'],
+
+    ['MACE RMS force (eV/Å)', item.rms_force_eV_per_A ?? 'Unmeasured']
+
+  ].filter(([,value]) => value !== undefined) : [];
+
+  putMetrics(entries);
+
+  const links = $('source-links');
+  links.replaceChildren();
+  const pairs = [
+    [{dataset:'MP-20',id:'mp-1019742',split:'train'}, {dataset:'MP-20',id:'mp-1143773',split:'test'}],
+    [{dataset:'MP-20',id:'mp-1020122',split:'test'}, {dataset:'MPTS-52',id:'mp-1020122',split:'test'}]
+  ];
+  const pair = item && pairs.find(group => group.some(row => row.dataset === item.dataset && row.id === item.id));
+  const targets = item ? [item, ...(pair ? pair.filter(row => row.dataset !== item.dataset || row.id !== item.id) : [])] : [];
+  for (const target of targets) {
+    const source = (meta.sourceSplits || []).find(row => row.dataset === target.dataset && row.split === target.split);
+    if (!source) continue;
+    const line = type('p');
+    const link = type('a', `Pinned source CSV: ${target.dataset} ${target.split} (${target.id})`);
+    link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; line.append(link);
+    const counterpart = target !== item && records.find(row => row.dataset === target.dataset && row.id === target.id);
+    if (counterpart) {
+      const button = type('button', 'View counterpart', 'action'); button.type = 'button';
+      button.addEventListener('click', () => {
+        $('dataset-filter').value = counterpart.dataset; $('state-filter').value = ''; $('sort-order').value = 'rank';
+        $('search').value = counterpart.id; if (scores.length) { threshold.value = min; $('threshold-value').textContent = display(min); }
+        queueLimit = 100; select(counterpart); renderQueue(); $('records').scrollTop = 0;
+      });
+      line.append(document.createTextNode(' '), button);
+    }
+    links.append(line);
+  }
+
+  const found = issuesOf(item);
+
+  $('issues').replaceChildren(...found.map(issue => {
+
+    const entry = type('li');
+
+    entry.append(type('b', [issue.severity, label(issue.code || 'Flag')].filter(Boolean).join(' · ')));
+
+    if (issue.detail) entry.append(document.createTextNode(issue.detail));
+
+    return entry;
+
+  }));
+
+  if (item && !found.length) $('issues').append(type('li','No base screening flags triggered.'));
+
+  if (highForce(item)) {
+
+    const flag = type('li');
+
+    flag.append(type('b','MACE force residual'), document.createTextNode('Maximum residual exceeds ' + forceThreshold + ' eV/Å.'));
+
+    $('issues').append(flag);
+
+  }
+
+  $('disposition').disabled = $('review-note').disabled = !item;
+
+  const review = item ? reviews[key(item)] : null;
+
+  $('disposition').value = review?.disposition || '';
+
+  $('review-note').value = review?.note || '';
+
+  status.textContent = storage ? '' : 'Browser storage unavailable. Export to retain reviews.';
+
+  setStructure(item);
+
+}
+
+function saveReview() {
+
+  if (!selected) return;
+
+  const item = selected;
+
+  const disposition = $('disposition').value;
+
+  const note = $('review-note').value.trim();
+
+  if (disposition || note) reviews[key(item)] = {dataset:item.dataset,id:item.id,formula:item.formula,disposition,note};
+
+  else delete reviews[key(item)];
+
+  try { if (storage) localStorage.setItem(version, JSON.stringify(reviews)); }
+
+  catch { storage = false; }
+
+  renderQueue();
+
+  status.textContent = storage ? 'Saved in this browser.' : 'Recorded for this session. Export to retain reviews.';
+
+}
+
+$('disposition').addEventListener('change',saveReview);
+
+$('review-note').addEventListener('change',saveReview);
+
+$('export').addEventListener('click', () => {
+
+  const values = Object.values(reviews);
+
+  const href = URL.createObjectURL(new Blob([JSON.stringify(values,null,2)], {type:'application/json'}));
+
+  const link = type('a');
+
+  link.href = href;
+
+  link.download = 'crystalaudit-reviews.json';
+
+  document.body.append(link);
+
+  link.click();
+
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+
+  status.textContent = 'Exported ' + values.length + (values.length === 1 ? ' review.' : ' reviews.');
+
+});
+
+function asValue(value) {
+
+  if (Array.isArray(value)) return value.map(asValue).join(', ');
+
+  if (value && typeof value === 'object') return Object.entries(value).map(([name,val]) => label(name) + ' ' + asValue(val)).join(' · ');
+
+  return display(value);
+
+}
+
+function card(name, fields) {
+
+  const panel = type('article',null,'card');
+
+  if (name) panel.append(type('h3',name));
+
+  const list = type('dl');
+
+  const names = {unique_ids:'Unique IDs',gapAvailable:'Band gaps available',randomExpected:'Expected catches at random',perType:'By error type'};
+
+  for (const [field,value] of Object.entries(fields)) {
+
+    if (skip.has(field) || value == null) continue;
+
+    const row = type('div');
+
+    row.append(type('dt',names[field] || label(field)), type('dd',asValue(value)));
+
+    list.append(row);
+
+  }
+
+  panel.append(list);
+
+  return panel;
+
+}
+
+function renderCards() {
+
+  const supplied = Array.isArray(data.cards) ? data.cards : [];
+
+  const grouped = new Map();
+
+  for (const item of records) {
+
+    if (!grouped.has(item.dataset)) grouped.set(item.dataset,[]);
+
+    grouped.get(item.dataset).push(item);
+
+  }
+
+  const cards = supplied.length ? supplied : [...grouped].map(([dataset,items]) => ({dataset, records_in_viewer:items.length, flagged_in_viewer:items.filter(hasFlags).length}));
+
+  for (const dataset of cards) $('dataset-cards').append(card(dataset.dataset || dataset.name, dataset));
+
+  if (!cards.length) $('dataset-cards').append(type('p','Dataset summaries are unavailable.'));
+
+  const evaluation = data.evaluation;
+
+  if (Array.isArray(evaluation) && evaluation.length) {
+
+    for (const row of evaluation) $('evaluation-cards').append(card(row.title ?? row.name ?? row.dataset, row));
+
+  } else if (evaluation && Object.keys(evaluation).length) {
+
+    const leading = {};
+
+    for (const [name, value] of Object.entries(evaluation)) {
+
+      if (name === 'perType' && Array.isArray(value)) {
+
+        for (const row of value) {
+
+          if (row && typeof row === 'object') {
+
+            const {type, ...stats} = row;
+
+            $('evaluation-cards').append(card(label(type ?? row.name ?? 'Error type'),stats));
+
+          }
+
+        }
+
+      } else if (value && typeof value === 'object' && !Array.isArray(value)) $('evaluation-cards').append(card(label(name),value));
+
+      else leading[name] = value;
+
+    }
+
+    if (Object.keys(leading).length) $('evaluation-cards').prepend(card('',leading));
+
+  } else $('evaluation-cards').append(type('p','Evaluation results are unavailable.'));
+
+}
+
+function fillCopy(id, value, fallback) {
+
+  const copy = Array.isArray(value) ? value : [value || fallback];
+
+  for (const line of copy) $(id).append(type('p',asValue(line)));
+
+}
+
+renderCards();
+const sensitivity = meta.forceSensitivity;
+if (sensitivity?.pairs && sensitivity.absolute_max_force_rule) {
+  const rule = sensitivity.absolute_max_force_rule;
+  $('sensitivity-note').textContent = `Separate post-hoc force sensitivity follow-up: ${rule.crossed_up}/${sensitivity.pairs} known misses crossed above ${display(rule.threshold_eV_per_A)} eV/Å after the shift (original structures used as paired references). This selected follow-up is not the blind evaluation above and does not estimate cohort-wide false positives or ranking performance.`;
+}
+
+fillCopy('method-copy', meta.method, 'Select a record to inspect its reported unit cell and screening flags. Use the score control to narrow the queue and save a disposition for each inspected record.');
+
+fillCopy('limit-copy', meta.limitations, 'Screening flags support manual review. The viewer renders the supplied lattice and sites. Dispositions are stored in the current browser and can be exported as JSON.');
+
+
+
+const canvas = $('crystal');
+
+const ctx = canvas.getContext('2d');
+
+const colors = ['#e4e9a7','#b9a8ed','#e99ca5','#78d9ca','#edb280','#8abfe8','#fae3cc','#d8a6d4'];
+
+const standard = {O:'#f28d96',H:'#e9e4ef',C:'#bdabd1',N:'#91b7f5',S:'#ece485',F:'#a9e0a4',Cl:'#93d57f',Na:'#c1a8f1',Li:'#ea9dce',Si:'#f0c799',Fe:'#ed9c70',P:'#f8b775'};
+
+const vec = point => Array.isArray(point) && point.length === 3 && point.every(numeric);
+
+const distance = vector => Math.hypot(...vector);
+
+let azimuth = -0.55, elevation = 0.46, zoom = 1;
+
+let geometry = null;
+
+let drag = null;
+
+function resetView() { azimuth = -0.55; elevation = 0.46; zoom = 1; draw(); }
+
+function setStructure(item) {
+
+  geometry = null;
+
+  $('legend').replaceChildren();
+
+  const cell = item?.cell?.matrix ?? item?.cell;
+
+  if (Array.isArray(cell) && cell.length === 3 && cell.every(vec) && !issuesOf(item).some(issue => issue.code === 'invalid_cell')) {
+
+    const position = f => cell[0].map((_, index) => cell.reduce((sum, axis, row) => sum + (f[row] - .5) * axis[index], 0));
+
+    const corners = Array.from({length:8}, (_,i) => position([i&1,(i>>1)&1,(i>>2)&1]));
+
+    const size = Math.max(...corners.map(distance)) * 2;
+
+    const species = Array.isArray(item.species) ? item.species : [];
+
+    const atoms = [];
+
+    const colorMap = new Map();
+
+    const sites = Array.isArray(item.frac) ? item.frac : [];
+
+    for (const [i, frac] of sites.entries()) {
+
+      if (!vec(frac)) continue;
+
+      const symbol = String(species[i] ?? '?');
+
+      if (!colorMap.has(symbol)) colorMap.set(symbol, standard[symbol] || colors[colorMap.size % colors.length]);
+
+      atoms.push({position:position(frac), color:colorMap.get(symbol)});
+
+    }
+
+    for (const [symbol,color] of colorMap) {
+
+      const item = type('span');
+
+      const dot = type('i',null,'dot');
+
+      dot.style.backgroundColor = color;
+
+      item.append(dot,document.createTextNode(symbol));
+
+      $('legend').append(item);
+
+    }
+
+    if (size > 0) geometry = {corners,atoms,size};
+
+  }
+
+  $('stage-help').textContent = geometry ? 'Drag to rotate · Scroll or use + / − to zoom' : item ? 'No valid unit-cell geometry supplied for this record.' : 'Select a record to view its unit cell.';
+
+  resetView();
+
+}
+
+function draw() {
+
+  if (!ctx) return;
+
+  const bounds = canvas.getBoundingClientRect();
+
+  const width = bounds.width, height = bounds.height;
+
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+  const px = Math.round(width * ratio), py = Math.round(height * ratio);
+
+  if (canvas.width !== px || canvas.height !== py) { canvas.width = px; canvas.height = py; }
+
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+
+  ctx.clearRect(0,0,width,height);
+
+  const cx = width/2, cy = height/2 + 15;
+
+  ctx.fillStyle = '#c4a3c62f';
+
+  for (let x=18;x<width;x+=19) for (let y=18;y<height;y+=19) ctx.fillRect(x,y,1,1);
+
+  if (!geometry) return;
+
+  const {corners, atoms, size} = geometry;
+
+  const scale = Math.min(width * .77, height * .67) * zoom / size;
+
+  const sa = Math.sin(azimuth), ca = Math.cos(azimuth);
+
+  const se = Math.sin(elevation), ce = Math.cos(elevation);
+
+  function project([x,y,z]) {
+
+    const xr = ca*x - sa*y;
+
+    const yr = sa*x + ca*y;
+
+    const screen = ce*z - se*yr;
+
+    const depth = ce*yr + se*z;
+
+    const p = 1 / Math.max(.6, 1 - depth / (size*2.4));
+
+    return {x:cx+xr*scale*p,y:cy-screen*scale*p,depth,p};
+
+  }
+
+  const points = corners.map(project);
+
+  const objects = atoms.map(atom => ({...project(atom.position),atom}));
+
+  for (let a=0;a<8;a++) for (const bit of [1,2,4]) {
+
+    if (a & bit) continue;
+
+    const b = a | bit;
+
+    objects.push({a:points[a],b:points[b],depth:(points[a].depth+points[b].depth)/2,axis:a===0});
+
+  }
+
+  const radius = Math.max(3,Math.min(13,Math.min(width,height)*.032 / Math.max(1,atoms.length/8)**.27))*Math.sqrt(zoom);
+
+  objects.sort((a,b)=>a.depth-b.depth);
+
+  for (const object of objects) {
+
+    if (object.atom) {
+
+      const r = radius * object.p;
+
+      const shade = ctx.createRadialGradient(object.x-r*.27,object.y-r*.34,0,object.x,object.y,r);
+
+      shade.addColorStop(0,'#fff9e9');
+
+      shade.addColorStop(.32,object.atom.color);
+
+      shade.addColorStop(1,'#4e3653');
+
+      ctx.beginPath();
+
+      ctx.arc(object.x,object.y,r,0,Math.PI*2);
+
+      ctx.fillStyle = shade;
+
+      ctx.fill();
+
+      ctx.lineWidth = .75;
+
+      ctx.strokeStyle = object.atom.color;
+
+      ctx.stroke();
+
+    } else {
+
+      ctx.beginPath();
+
+      ctx.moveTo(object.a.x,object.a.y);
+
+      ctx.lineTo(object.b.x,object.b.y);
+
+      ctx.lineWidth = object.axis ? 1.5 : 1;
+
+      ctx.strokeStyle = object.depth < 0 ? '#c8a7ce70' : '#e9cfea';
+
+      ctx.stroke();
+
+    }
+
+  }
+
+}
+
+function changeZoom(factor) { zoom = Math.max(.35,Math.min(4,zoom*factor)); draw(); }
+
+function rotate(dx,dy) { azimuth += dx; elevation = Math.max(-1.5,Math.min(1.5,elevation+dy)); draw(); }
+
+canvas.addEventListener('pointerdown', event => {
+
+  canvas.setPointerCapture(event.pointerId);
+
+  drag = {id:event.pointerId,x:event.clientX,y:event.clientY};
+
+});
+
+canvas.addEventListener('pointermove', event => {
+
+  if (drag?.id !== event.pointerId) return;
+
+  rotate((event.clientX-drag.x)*.012,(event.clientY-drag.y)*.012);
+
+  drag.x = event.clientX;
+
+  drag.y = event.clientY;
+
+});
+
+canvas.addEventListener('lostpointercapture', () => { drag = null; });
+
+canvas.addEventListener('wheel', event => {
+
+  if (!geometry) return;
+
+  event.preventDefault();
+
+  changeZoom(event.deltaY < 0 ? 1.1 : 1/1.1);
+
+}, {passive:false});
+
+canvas.addEventListener('keydown', event => {
+
+  const actions = {ArrowLeft:()=>rotate(-.14,0),ArrowRight:()=>rotate(.14,0),ArrowUp:()=>rotate(0,-.14),ArrowDown:()=>rotate(0,.14),'+':()=>changeZoom(1.2),'=':()=>changeZoom(1.2),'-':()=>changeZoom(1/1.2),'0':resetView};
+
+  if (!Object.hasOwn(actions,event.key)) return;
+
+  event.preventDefault();
+
+  actions[event.key]();
+
+});
+
+$('zoom-in').addEventListener('click', () => changeZoom(1.2));
+
+$('zoom-out').addEventListener('click', () => changeZoom(1/1.2));
+
+$('reset').addEventListener('click', resetView);
+
+new ResizeObserver(draw).observe(canvas);
+
+renderQueue();
+
+
+const featured = [
+  {
+    id:'mp-1019742',
+    title:'HeSiO₂ · Matching crystal after translation',
+    detail:'The coordinates coincide after translation at source precision.'
+  },
+  {
+    id:'mp-1020122',
+    title:'MgS₂O₇ · Formation-energy label shift',
+    detail:'One of 27 identical-CIF pairs with shifted labels. For 18 pairs, MPTS-52 is higher by 0.100600 eV/atom.'
+  }
+];
+for (const finding of featured) {
+  const item = records.find(record => record.dataset === 'MP-20' && record.id === finding.id);
+  if (!item) continue;
+  const button = type('button',null,'finding');
+  button.type = 'button';
+  button.append(type('strong',finding.title),type('span',finding.detail));
+  button.addEventListener('click',() => {
+    $('dataset-filter').value = item.dataset;
+    $('state-filter').value = '';
+    $('sort-order').value = 'rank';
+    $('search').value = item.id;
+    if (scores.length) {
+      threshold.value = min;
+      $('threshold-value').textContent = display(min);
+    }
+    queueLimit = 100;
+    select(item);
+    renderQueue();
+    $('records').scrollTop = 0;
+    $('records').querySelector('[aria-current=true]')?.focus({preventScroll:true});
+    $('review').scrollIntoView({block:'start'});
+  });
+  $('finding-list').append(button);
+  $('findings').hidden = false;
+}
+
+</script>
+
+</body>
+
+</html>
+
