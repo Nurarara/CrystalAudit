@@ -2,21 +2,23 @@
 
 ## Email to CuspAI
 
-**Subject** — Same crystal structure, different energy labels
+**Subject** — The same crystal, two energy labels: it's the sulfur correction
 
 Hi CuspAI team,
 
-I built CrystalAudit while exploring the data behind materials discovery models. Across two public crystal benchmarks, I found 27 shared material IDs where the CIF text is identical and the reported formation energy differs by at least 0.10 eV/atom. Eighteen share the same offset to six decimal places.
+I built CrystalAudit while exploring the data behind materials discovery models. Two widely used benchmarks, MP-20 and MPTS-52, give different formation energies for 101 byte-identical crystal files. Every difference equals the MP2020 sulfur correction, 0.503 eV times the fraction of sulfur atoms. MP-20 applies the sulfide correction to compounds where sulfur is not an anion (sulfites, sulfates, sulfur halides); MPTS-52 does not. All 1,421 shared sulfides agree exactly.
 
-The demo lets you inspect one of those pairs in 3D and trace both values to their source. I’d be interested in how your team decides whether a pattern like this calls for a correction, a provenance note, or separate training labels. I’m a London-based data engineer looking to work on scientific data tooling.
+That is a 0.10–0.25 eV/atom offset on those chemistries, and a model trained on one benchmark and tested on the other inherits it silently. CrystalAudit screens all 85,705 rows, ranks them for review, and lets you trace each case to its source in 3D.
 
-Rounak Thakur  
-[Open CrystalAudit](https://crystalaudit.nurarara.chatgpt.site)
+I'd be interested in how your team decides which correction convention training labels should follow. I'm a London-based data engineer looking to work on scientific data tooling.
+
+Rounak Thakur
+[Open CrystalAudit](https://nurarara.github.io/CrystalAudit/) · [Sulfur analysis](https://github.com/Nurarara/CrystalAudit/blob/main/SULFUR.md)
 
 ## CV line
 
-Built CrystalAudit, a Python and JavaScript workbench that screened 85,705 crystal records, traced 27 cross-export energy discrepancies to identical source structures, and recovered 85 of 143 planted errors within a 5% review budget on a held-out benchmark.
+Built CrystalAudit, a Python and JavaScript workbench that screened 85,705 crystal records and traced every cross-benchmark energy discrepancy (101 identical structures) to a misapplied MP2020 sulfur correction; recovered 85 of 143 planted errors within a 5% review budget on a held-out benchmark.
 
 ## X post
 
-Same crystal file, different energy label. I built CrystalAudit to investigate 85,705 public crystal records and found 27 material IDs where identical CIFs carry energy values at least 0.10 eV/atom apart. Explore the source evidence in 3D. https://crystalaudit.nurarara.chatgpt.site
+Two popular crystal benchmarks give different energies for the same 101 crystal files. Every gap is exactly 0.503 eV × the sulfur fraction: one dataset applies a sulfide correction to sulfates and sulfites, the other doesn't. I built CrystalAudit to find things like this. https://nurarara.github.io/CrystalAudit/

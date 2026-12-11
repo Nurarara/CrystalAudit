@@ -44,7 +44,7 @@ def build(out, site=None):
         shutil.copytree(web, site, dirs_exist_ok=True)
     archive = out / "CrystalAudit-source.zip"
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
-        files = [*ROOT.glob("*.py"), *ROOT.glob("*.md"), ROOT / ".gitignore"]
+        files = [*ROOT.glob("*.py"), *ROOT.glob("*.md"), ROOT / ".gitignore", ROOT / "LICENSE"]
         for directory in ("web", "data", "results"):
             files.extend(p for p in (ROOT / directory).rglob("*")
                          if p.is_file() and "__pycache__" not in p.parts)

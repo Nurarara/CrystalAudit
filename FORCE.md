@@ -1,6 +1,6 @@
 # Force measurements for 5,000 structures
 
-The completed CPU run evaluated 83,780 atomic sites across 5,000 structures with zero inference failures. The sample covered both exports and all six official dataset/split combinations. Of the 5,000 structures, 277 had a maximum predicted force above 0.5 eV/Å. The other 80,705 source records were unmeasured. [Machine-readable measurements](results/forces.json) · [kUPS smoke test](KUPS.md)
+The current run evaluated 84,341 atomic sites across 5,000 structures (2,501 MP-20, 2,499 MPTS-52) with zero inference failures, on Linux CPU with two threads. The sample covered both exports and all six official dataset/split combinations. Of the 5,000 structures, 282 had a maximum predicted force above 0.5 eV/Å (101 MP-20, 181 MPTS-52). The other 80,705 source records were unmeasured. An earlier Windows run reported 277 of 5,000 over 83,780 sites; it was produced by an older revision of the audit code, and the current code selects a slightly different sample. [Machine-readable measurements](results/forces.json) · [kUPS smoke test](KUPS.md)
 
 `forces.py` evaluates periodic force vectors and total energies at the supplied coordinates with the **original MACE-MP-0 small** model, now also called MP-0a. The input datasets lack reference force arrays, and Materials Project structures can overlap the model's MPTrj training domain. Treat large predicted forces as review leads.
 

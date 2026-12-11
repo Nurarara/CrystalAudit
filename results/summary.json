@@ -127,7 +127,7 @@
       "cross_split_duplicate_groups": 1,
       "cross_split_duplicate_rows": 2,
       "forces_measured": 2501,
-      "force_warnings": 96
+      "force_warnings": 101
     },
     "MPTS-52": {
       "records": 40476,
@@ -278,8 +278,8 @@
   },
   "timing": {
     "records": 85705,
-    "elapsedSeconds": 80.252,
-    "checks_sha256": "a968da4fb85bc36ef377820bc8727501c73732b2f4da2bf8c212081803225b6f"
+    "elapsedSeconds": 40.056,
+    "checks_sha256": "0ffe111dedde6d3fccfeb76e1743921968c3142beec4ceff68e0001bf7a7dbe1"
   },
   "viewer_records": 5210,
   "evaluation": {
@@ -311,7 +311,7 @@
   "forces": {
     "status": "complete",
     "measured": 5000,
-    "warnings": 277,
+    "warnings": 282,
     "model": "MACE-MP-0 small (original release)"
   }
 }

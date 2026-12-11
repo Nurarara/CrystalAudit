@@ -1,6 +1,6 @@
 # Dataset cards
 
-The audit processed 85,705 real rows across two public exports in 80.252 seconds. The downloadable CSV contains every rank and the 3D viewer opens 5,210 selected records.
+The audit processed 85,705 real rows across two public exports in 40.056 seconds. The downloadable CSV contains every rank and the 3D viewer opens 5,210 selected records.
 
 ## Public benchmark exports
 
@@ -40,7 +40,7 @@ MPTS-52's released CSVs omit band gap. Both exports publish formation energy per
 | Cross split duplicate groups | 1 | 0 |
 | Cross split duplicate rows | 2 | 0 |
 | Forces measured | 2,501 | 2,499 |
-| Force warnings | 96 | 181 |
+| Force warnings | 101 | 181 |
 | `charge_imbalance` | 17 | 9 |
 | `cross_export_label_drift` | 27 | 27 |
 | `cross_split_duplicate` | 2 | 0 |
