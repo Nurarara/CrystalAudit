@@ -8,6 +8,8 @@ The included run screens 85,705 records from pinned MP-20 and MPTS-52 exports. I
 
 [Launch the public workbench](https://crystalaudit.nurarara.chatgpt.site).
 
+For the complete offline release, [download the source and measured data](https://crystalaudit.nurarara.chatgpt.site/CrystalAudit-source.zip). In a lightweight Git checkout, run `python data/restore_release.py` to restore any missing viewer data, ranked CSV and force predictions from the checksum-verified archive.
+
 Start with **Investigate a finding**. The HeSiO₂ example opens a structure whose position-matched counterpart appears in the other benchmark split. The MgS₂O₇ example opens one of 27 shared IDs whose CIF text stayed identical while the formation-energy label shifted by at least 0.10 eV/atom. Compare the source rows and the signed shifts in [DRIFT.md](DRIFT.md).
 
 The viewer is [web/index.html](web/index.html). In a packaged build with `web/data.js`, open it directly or start a local server from this directory:
